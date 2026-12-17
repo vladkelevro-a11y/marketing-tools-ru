@@ -1,4 +1,4 @@
-# Marketing Tools RU
+# Marketing Tools RU — Marketing and sales tools by Upakuem.rf
 
 [Русский](README.md) · **English** · [Release notes](https://github.com/vladkelevro-a11y/marketing-tools-ru/releases/tag/v0.3.0) · [MIT](LICENSE)
 

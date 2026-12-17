@@ -1,4 +1,4 @@
-# Marketing Tools RU
+# Marketing Tools RU — инструменты для маркетинга и продаж от Упакуем.рф
 
 **Русский** · [English](README.en.md) · [Что вошло в v0.3.0](https://github.com/vladkelevro-a11y/marketing-tools-ru/releases/tag/v0.3.0) · [MIT](LICENSE)
 
