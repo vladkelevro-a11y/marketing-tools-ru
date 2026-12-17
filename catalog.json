@@ -1,0 +1,381 @@
+{
+  "version": "0.3.0",
+  "language": "ru",
+  "skills": [
+    {
+      "name": "marketing-math-ru",
+      "title": "Экономика маркетинга",
+      "instruction": ".agents/skills/marketing-math-ru/SKILL.md",
+      "summary": "Сравнить затраты, конверсии и оплаченные заказы"
+    },
+    {
+      "name": "marketing-utm-ru",
+      "title": "Метки кампании",
+      "instruction": ".agents/skills/marketing-utm-ru/SKILL.md",
+      "summary": "Собрать UTM и проверить путь источника до CRM"
+    },
+    {
+      "name": "marketing-refresh-ru",
+      "title": "Редакторская развилка",
+      "instruction": ".agents/skills/marketing-refresh-ru/SKILL.md",
+      "summary": "Решить, обновить статью или создать новую"
+    },
+    {
+      "name": "marketing-offer-ru",
+      "title": "Семь вопросов к услуге",
+      "instruction": ".agents/skills/marketing-offer-ru/SKILL.md",
+      "summary": "Найти недостающие ответы для покупателя услуги"
+    },
+    {
+      "name": "marketing-intent-ru",
+      "title": "Карта спроса и страниц",
+      "instruction": ".agents/skills/marketing-intent-ru/SKILL.md",
+      "summary": "Назначить запросу страницу и следующий шаг"
+    },
+    {
+      "name": "marketing-lead-ru",
+      "title": "Проверка пути заявки",
+      "instruction": ".agents/skills/marketing-lead-ru/SKILL.md",
+      "summary": "Найти потерю между формой, CRM и оплатой"
+    },
+    {
+      "name": "marketing-proofread-ru",
+      "title": "Редактура кейса",
+      "instruction": ".agents/skills/marketing-proofread-ru/SKILL.md",
+      "summary": "Отделить выполненную работу от обещаний и оценок"
+    },
+    {
+      "name": "marketing-journey-ru",
+      "title": "Маршрут покупателя",
+      "instruction": ".agents/skills/marketing-journey-ru/SKILL.md",
+      "summary": "Проверить путь от вопроса до целевого действия"
+    },
+    {
+      "name": "marketing-geo-ru",
+      "title": "Упоминания и источники в ИИ",
+      "instruction": ".agents/skills/marketing-geo-ru/SKILL.md",
+      "summary": "Разделить упоминания, ссылки на домен и переходы"
+    },
+    {
+      "name": "marketing-custdev-ru",
+      "title": "Интервью с покупателем",
+      "summary": "Провести CustDev по последнему случаю покупки",
+      "instruction": ".agents/skills/marketing-custdev-ru/SKILL.md"
+    },
+    {
+      "name": "marketing-jtbd-ru",
+      "title": "Задача покупателя · JTBD",
+      "summary": "Восстановить мотив выбора и критерий успеха",
+      "instruction": ".agents/skills/marketing-jtbd-ru/SKILL.md"
+    },
+    {
+      "name": "marketing-segments-ru",
+      "title": "Сегментация аудитории",
+      "summary": "Разделить клиентов по ситуации выбора и действию",
+      "instruction": ".agents/skills/marketing-segments-ru/SKILL.md"
+    },
+    {
+      "name": "marketing-competitors-ru",
+      "title": "Карта конкурентов",
+      "summary": "Сопоставить альтернативы по критерию клиента",
+      "instruction": ".agents/skills/marketing-competitors-ru/SKILL.md"
+    },
+    {
+      "name": "marketing-positioning-ru",
+      "title": "Позиционирование",
+      "summary": "Обосновать выбор продукта для конкретной ситуации",
+      "instruction": ".agents/skills/marketing-positioning-ru/SKILL.md"
+    },
+    {
+      "name": "marketing-media-plan-ru",
+      "title": "Медиаплан по каналам",
+      "summary": "Рассчитать клики, заявки, оплаты и стоимость клиента",
+      "instruction": ".agents/skills/marketing-media-plan-ru/SKILL.md"
+    },
+    {
+      "name": "marketing-unit-economics-ru",
+      "title": "Юнит-экономика первого заказа",
+      "summary": "Найти вклад заказа и порог покрытия расходов",
+      "instruction": ".agents/skills/marketing-unit-economics-ru/SKILL.md"
+    },
+    {
+      "name": "marketing-sales-team-ru",
+      "title": "Построение отдела продаж",
+      "summary": "Спроектировать роли, воронку и нагрузку команды",
+      "instruction": ".agents/skills/marketing-sales-team-ru/SKILL.md"
+    }
+  ],
+  "calculators": [
+    {
+      "id": "plan",
+      "title": "План продаж",
+      "file": "index.html#plan",
+      "question": "Сколько обращений потребуется для заданного числа оплат?",
+      "example": {
+        "orders": 30,
+        "qualified": 60,
+        "close": 25,
+        "cpl": 950
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "ceiling",
+      "title": "Предел цены заявки",
+      "file": "index.html#ceiling",
+      "question": "Сколько можно платить за обращение с учётом ведения кампании?",
+      "example": {
+        "check": 25000,
+        "variable": 14000,
+        "reserve": 4000,
+        "cr": 15,
+        "leads": 200,
+        "fee": 50000
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "romi",
+      "title": "Окупаемость маркетинга",
+      "file": "index.html#romi",
+      "question": "Что остаётся от оплаченных заказов после расходов на привлечение?",
+      "example": {
+        "revenue": 900000,
+        "cost": 540000,
+        "media": 150000,
+        "other": 50000,
+        "new": 40
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "mix",
+      "title": "Сравнение каналов",
+      "file": "index.html#mix",
+      "question": "У какого канала дешевле новый платящий клиент?",
+      "example": {
+        "spendA": 90000,
+        "leadsA": 180,
+        "newA": 6,
+        "spendB": 90000,
+        "leadsB": 90,
+        "newB": 12
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "contact",
+      "title": "Потери на первом контакте",
+      "file": "index.html#contact",
+      "question": "Сколько оплат можно дополнительно получить, если чаще связываться с клиентами?",
+      "example": {
+        "leads": 400,
+        "reached": 240,
+        "paid": 36,
+        "target": 80,
+        "margin": 5000
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "visits",
+      "title": "От записи до визита",
+      "file": "index.html#visits",
+      "question": "Какова цена первого оплаченного визита?",
+      "example": {
+        "cost": 72000,
+        "booked": 120,
+        "visits": 80,
+        "first": 48
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "promo",
+      "title": "Скидка и объём",
+      "file": "index.html#promo",
+      "question": "Сколько продаж нужно, чтобы скидка сохранила суммарную маржу?",
+      "example": {
+        "price": 6000,
+        "cost": 3600,
+        "discount": 15,
+        "units": 100,
+        "campaign": 15000
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "cohort",
+      "title": "Повторные покупки",
+      "file": "index.html#cohort",
+      "question": "Покрыла ли группа новых покупателей расходы на привлечение к выбранной дате?",
+      "example": {
+        "clients": 100,
+        "spend": 380000,
+        "first": 310000,
+        "repeat": 130000,
+        "retention": 20000
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "seo",
+      "title": "Сценарий роста CTR",
+      "file": "index.html#seo",
+      "question": "Как изменится число обращений при другом CTR и том же числе показов?",
+      "example": {
+        "views": 40000,
+        "ctr": 2.1,
+        "target": 2.8,
+        "lead": 3,
+        "close": 20
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "geo",
+      "title": "Видимость в ИИ",
+      "file": "index.html#geo",
+      "question": "Как часто компания появляется в ответах и как часто приводится ссылка на её сайт?",
+      "example": {
+        "asked": 50,
+        "valid": 40,
+        "mentions": 14,
+        "cited": 6,
+        "both": 4
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "test",
+      "title": "Контрольная группа",
+      "file": "index.html#test",
+      "question": "Насколько отличается доля покупателей в тестовой и контрольной группах?",
+      "example": {
+        "control": 2000,
+        "base": 100,
+        "test": 1800,
+        "sales": 117,
+        "extra": 40500
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "event",
+      "title": "Вебинар и продажи",
+      "file": "index.html#event",
+      "question": "Сколько регистраций нужно вебинару, чтобы покрыть его расходы?",
+      "example": {
+        "fixed": 75000,
+        "registration": 500,
+        "show": 50,
+        "buy": 10,
+        "margin": 20000
+      },
+      "skill": "marketing-math-ru"
+    },
+    {
+      "id": "media-plan",
+      "title": "Медиаплан по каналам",
+      "file": "strategy.html#media-plan",
+      "skill": "marketing-media-plan-ru",
+      "guide": "docs/strategy.md",
+      "script": ".agents/skills/marketing-media-plan-ru/scripts/model.cjs"
+    },
+    {
+      "id": "unit-economics",
+      "title": "Юнит-экономика первого заказа",
+      "file": "strategy.html#unit-economics",
+      "skill": "marketing-unit-economics-ru",
+      "guide": "docs/strategy.md",
+      "script": ".agents/skills/marketing-unit-economics-ru/scripts/model.cjs"
+    },
+    {
+      "id": "sales-team",
+      "title": "Построение отдела продаж",
+      "file": "strategy.html#sales-team",
+      "skill": "marketing-sales-team-ru",
+      "guide": "docs/strategy.md",
+      "script": ".agents/skills/marketing-sales-team-ru/scripts/model.cjs"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "pdf-html",
+      "title": "Что вынести из PDF на сайт",
+      "file": "practice.html#pdf-html",
+      "guide": "tools/pdf-html/README.md"
+    },
+    {
+      "id": "call-crm",
+      "title": "Приёмка голосового ИИ",
+      "file": "practice.html#call-crm",
+      "guide": "tools/call-crm/README.md"
+    },
+    {
+      "id": "catalog",
+      "title": "Товар от фильтра до заказа",
+      "file": "practice.html#catalog",
+      "guide": "tools/catalog/README.md"
+    },
+    {
+      "id": "offer-route",
+      "title": "Путь от задачи до заявки",
+      "file": "practice.html#offer-route",
+      "guide": "tools/offer-route/README.md"
+    },
+    {
+      "id": "utm",
+      "title": "Генератор UTM",
+      "file": "index.html#utm",
+      "skill": "marketing-utm-ru"
+    },
+    {
+      "id": "offer",
+      "title": "Семь вопросов к услуге",
+      "file": "index.html#offer",
+      "skill": "marketing-offer-ru"
+    },
+    {
+      "id": "refresh",
+      "title": "Выбрать материал для обновления",
+      "file": "index.html#refresh",
+      "skill": "marketing-refresh-ru"
+    },
+    {
+      "id": "custdev",
+      "title": "Интервью с покупателем",
+      "file": "strategy.html#custdev",
+      "skill": "marketing-custdev-ru",
+      "guide": "docs/strategy.md"
+    },
+    {
+      "id": "jtbd",
+      "title": "Задача покупателя · JTBD",
+      "file": "strategy.html#jtbd",
+      "skill": "marketing-jtbd-ru",
+      "guide": "docs/strategy.md"
+    },
+    {
+      "id": "segments",
+      "title": "Сегментация аудитории",
+      "file": "strategy.html#segments",
+      "skill": "marketing-segments-ru",
+      "guide": "docs/strategy.md"
+    },
+    {
+      "id": "competitors",
+      "title": "Карта конкурентов",
+      "file": "strategy.html#competitors",
+      "skill": "marketing-competitors-ru",
+      "guide": "docs/strategy.md"
+    },
+    {
+      "id": "positioning",
+      "title": "Позиционирование",
+      "file": "strategy.html#positioning",
+      "skill": "marketing-positioning-ru",
+      "guide": "docs/strategy.md"
+    }
+  ]
+}

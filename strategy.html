@@ -1,0 +1,512 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Маркетинг · От интервью до продаж</title>
+<style>
+:root{--paper:#f5f2ec;--ink:#1e1b16;--brown:#924000;--orange:#dc7000;--line:#d3ccbe;--muted:#635c50;--card:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.45 Arial,sans-serif;color:var(--ink)}header,main,footer{width:min(94%,1320px);margin:auto}
+header,.flex,.controls,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:18px 0;font-size:14px}header{border-bottom:1px solid}a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--orange)}
+footer{border-top:1px solid var(--line);color:var(--muted);margin-top:34px}h1,h2,p{margin:0}h1,h2,.logo,.amount,.quote{font-family:Georgia,serif;letter-spacing:-.038em;font-weight:400}.logo{font-size:26px;text-decoration:none}.logo b{color:var(--orange);font-family:Arial}h1{font-size:clamp(35px,3.75vw,60px);line-height:1.1;text-wrap:balance;margin:8px 0 12px}
+small,.cap{font:600 12px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.cap{color:var(--brown)}
+button,input,textarea,select{border:1px solid var(--line);font:inherit;color:inherit;background:var(--card);border-radius:3px;max-width:100%}button,select{cursor:pointer;min-height:42px}button{padding:10px 14px;line-height:1.3}button:hover,input:hover,textarea:hover,select:hover{border-color:var(--orange)}:focus-visible{outline:3px solid #ae5900;outline-offset:2px}button.dark,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button.dark:hover,button[aria-pressed=true]:hover{background:#514534}
+[hidden]{display:none!important}#steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-bottom:1px solid var(--line)}#steps button{border:0;border-bottom:3px solid transparent;font-size:14px;padding:16px 5px;text-align:left;background:none;border-radius:0}#steps small{display:block;margin-bottom:4px}#steps button:hover{background:#ece6db}#steps [aria-current]{border-color:var(--orange);font-weight:bold}#steps [aria-current] small{color:var(--brown)}#jump{display:none}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:26px 0}.hero p{color:#534d43;font-size:18px;max-width:730px}.hero .controls{display:flex;justify-content:flex-end;font-size:14px}.status{color:var(--brown);margin:0 0 7px;font-size:14px;text-align:right}.capsule{padding:3px;border:1px solid var(--line);border-radius:5px;gap:0}.capsule button{border:0;background:transparent;padding:10px 15px}.capsule [aria-pressed=true]{background:var(--ink)}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--ink)}article,aside{min-width:0;padding:clamp(17px,2.2vw,34px)}article{background:var(--card)}aside{background:#eae5dc;border-left:1px solid var(--ink)}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:28px;line-height:1.18}label{font-size:15px;display:block;padding:8px 0;break-inside:avoid}input,select,textarea{width:100%;padding:10px 12px;display:block;font-size:16px;margin-top:5px;line-height:1.35;background:white}textarea{resize:vertical;min-height:66px}.num{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6e0d7;gap:12px}.num input{margin:0;width:126px;flex:none;text-align:right}.num input:disabled{color:#4d4336;-webkit-text-fill-color:#4d4336;opacity:1;background:#efebe3}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}.row{border-top:1px solid #cfc6b7;padding:12px 0;overflow-wrap:anywhere}.row p{white-space:pre-wrap}.row small{display:block;margin-bottom:4px}.row:first-child{border:0;padding-top:4px}.row.em p{font:normal 27px/1.2 Georgia,serif;letter-spacing:-.02em}.warn{color:#8a260d}.row.warn small{color:inherit}.calc{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}.calc b{flex-shrink:0;font-variant-numeric:tabular-nums;max-width:55%;text-align:right;overflow-wrap:anywhere}
+.amount{font-size:clamp(38px,4vw,62px);line-height:1.1;margin:5px 0 12px;overflow-wrap:anywhere}.note{border-left:3px solid var(--orange);padding:4px 0 4px 14px;margin:15px 0;color:#454033;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}#output{overflow-wrap:anywhere}.track{height:9px;background:#d7cfc1;margin:7px 0 13px}.track div{height:100%;background:var(--orange)}
+#help,#error{font-size:14px;color:var(--muted);margin:13px 0 0;overflow-wrap:anywhere}#error{color:#912910}#end{justify-content:space-between;margin-top:20px}#scrollResult{display:none}#back{border-color:transparent;background:none}#links{font:13px monospace;color:#524e46;overflow-wrap:anywhere}.subgroup{padding:14px 0 2px;display:block}
+@media(max-width:1030px){#steps{grid-template-columns:repeat(4,1fr)}#steps button{padding:10px 5px}#steps small{display:inline;margin:0 8px 0 0}header .toplink{display:none}.hero p{font-size:16px}}
+@media(max-width:760px){header,main,footer{width:92%}header{padding:13px 0}.toplink{display:none}header .toplink:first-of-type{display:block}.logo{font-size:23px}.controls{gap:7px}header .controls{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr}header button{font-size:13px;padding:9px 4px}#steps{display:none}#jump{display:block;margin:14px 0 0}section{grid-template-columns:minmax(0,1fr)}aside{border:0;border-top:1px solid var(--ink)}.hero{display:flex;align-items:stretch;flex-direction:column-reverse;gap:20px;padding:12px 0 20px}.hero .controls{justify-content:flex-start}.status{text-align:left;font-size:13px;margin:0}#switch{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.capsule button{font-size:13px;padding:9px}.num input{width:105px}.num{font-size:14px}#scrollResult{display:block;width:100%;margin-top:16px}h2{font-size:25px}.row.em p{font-size:24px}#end button{padding:11px 9px;font-size:14px}#end{gap:4px}#links{font-size:12px}aside:focus-visible{outline-offset:-3px}}
+</style>
+</head><body>
+<header><a class="logo" href="index.html"><b>✳</b> Маркетинг</a><a href="index.html" class="toplink">Калькуляторы</a><a href="practice.html" class="toplink">Практикум</a><div class="controls"><button id="open">Открыть JSON</button><button id="save">Сохранить JSON</button><button id="report" class="dark">Скачать план ↓</button><input id="file" hidden type="file" accept=".json"></div></header>
+<main>
+<noscript>Для расчётов и сохранения проекта нужен JavaScript. В комплекте есть текстовое руководство.</noscript>
+<div id="error" role="status"></div>
+<nav id="steps" aria-label="Разделы рабочей тетради"></nav><select id="jump" aria-label="Выбрать раздел"></select>
+<div class="hero"><div><span class="cap" id="stage"></span><h1 id="title"></h1><p id="question"></p></div>
+<div id="switch"><div class="status" id="notice"></div><div class="controls capsule"><button id="demo">Пример B2B</button><button id="own">Свой проект</button></div></div></div>
+<section><article><div class="top"><h2 id="heading">Вводные</h2><span id="links"></span></div>
+<div id="fields"></div><button id="scrollResult">К результату ↓</button><p id="help"></p></article>
+<aside tabindex="-1" id="right"><div class="top"><h2 id="rh">Для обсуждения</h2></div><div id="output" aria-live="polite"></div></aside></section>
+<div class="controls" id="end"><button id="back">← Назад</button><button class="dark" id="next">Дальше →</button></div>
+</main>
+<footer><span>Без сервера · 0.3.0 · Сохраните JSON до закрытия вкладки. В нём останутся все введённые поля.</span><a href="index.html">Калькуляторы</a><a href="practice.html">Практикум</a></footer>
+<script>
+'use strict';
+const mediaPlan = (()=>{
+ const id="media-plan", fields=[["budgetA", "А · расходы на размещение, ₽", 60000, "money"], ["cpcA", "А · цена клика, ₽", 100, "money"], ["leadA", "А · клик → заявка, %", 5, "pct"], ["payA", "А · заявка → первая оплата, %", 20, "pct"], ["budgetB", "Б · расходы на размещение, ₽", 60000, "money"], ["cpcB", "Б · цена клика, ₽", 150, "money"], ["leadB", "Б · клик → заявка, %", 10, "pct"], ["payB", "Б · заявка → первая оплата, %", 10, "pct"], ["shared", "Общие расходы на привлечение, ₽", 30000, "money"], ["target", "Цель по новым плательщикам", 10, "intpos"]];
+ const example=Object.fromEntries(fields.map(([key,,value])=>[key,value]));
+ function check(ok,msg){if(!ok) throw new Error(msg)}
+ function value(v,label,kind){
+   const t=String(v).trim().replace(',','.');
+   check((typeof v==='string'||typeof v==='number')&&/^\d{1,12}(?:\.\d{1,6})?$/.test(t),'Заполните «'+label+'». Введите число от нуля с точностью до шести знаков.');
+   const x=Number(t);
+   check(x<=1e10,'Слишком большое значение в поле «'+label+'».');
+   if(kind.includes('int'))check(Number.isSafeInteger(x),'В поле «'+label+'» нужно целое число.');
+   if(kind.includes('pos'))check(x>0,'В поле «'+label+'» требуется число больше нуля.');
+   if(kind==='pct')check(x<=100,'Процент в поле «'+label+'» превышает 100.');
+   if(kind==='hours')check(x<=24,'Проверьте часы в рабочем дне.');
+   return x;
+ }
+ function calculate(data){
+   check(data&&typeof data==='object'&&!Array.isArray(data),'Нужен объект со значениями полей.');
+   check(Object.keys(data).every(k=>Object.hasOwn(example,k)),'Проверьте список полей по --fields.');
+   const n=Object.fromEntries(fields.map(([k,label,,kind])=>[k,value(data[k],label,kind)]));
+   const result={};
+   const add=(key,label,v,unit='')=>{
+    check(v===null||Number.isFinite(v)&&Math.abs(v)<=Number.MAX_SAFE_INTEGER,'Слишком большой результат. Проверьте единицы и масштаб.');
+    result[key]={label,value:v===null?null:Number(v.toFixed(6)),unit};
+   };
+
+   function funnel(key){
+    const budget=n['budget'+key], cpc=n['cpc'+key];
+    check(!budget||cpc>0,'В активном канале '+(key==='A'?'А':'Б')+' цена клика должна быть положительной.');
+    const clicks=budget?budget/cpc:0, leads=clicks*n['lead'+key]/100, paid=leads*n['pay'+key]/100;
+    return {budget,clicks,leads,paid};
+   }
+   const a=funnel('A'),b=funnel('B'),cost=a.budget+b.budget+n.shared;
+   const leads=a.leads+b.leads,paid=a.paid+b.paid;
+   check([a.leads,a.paid,b.leads,b.paid].every(v=>v===0||v>=0.000001),'Слишком малая доля заявки или оплаты. Увеличьте период расчёта.');
+   add('paid','Первые оплаты по прогнозу',paid);
+   add('gap','Не хватает до цели',Math.max(0,n.target-paid));
+   add('leads','Заявки по прогнозу',leads);
+   add('cost','Все расходы на привлечение',cost,'₽');
+   add('cac','CAC с общими расходами',paid?cost/paid:null,'₽');
+   add('conversion','Заявка → оплата по обоим каналам',leads?100*paid/leads:null,'%');
+   for(const [key,mark,x] of [['A','А',a],['B','Б',b]]){
+    add('clicks'+key,mark+' · клики',x.clicks);
+    add('leads'+key,mark+' · заявки',x.leads);
+    add('paid'+key,mark+' · оплаты',x.paid);
+    add('cpl'+key,mark+' · цена заявки',x.leads?x.budget/x.leads:null,'₽');
+    add('cac'+key,mark+' · цена плательщика за размещение',x.paid?x.budget/x.paid:null,'₽');
+   }
+
+   return result;
+ }
+ return {id,fields,example,calculate};
+})();
+if(typeof module!=='undefined'){
+ module.exports=mediaPlan;
+ if(require.main===module){
+  try{
+   const arg=process.argv[2];
+   if(arg==='--fields')console.log(JSON.stringify(mediaPlan.fields,null,2));
+   else{
+    const input=arg==='--example'?mediaPlan.example:JSON.parse(arg);
+    console.log(JSON.stringify({mode:arg==='--example'?'demo':'scenario',input,metrics:mediaPlan.calculate(input)},null,2));
+   }
+  }catch(e){console.error(e instanceof SyntaxError?'Передайте --example, --fields или объект JSON.':e.message);process.exitCode=2}
+ }
+}
+
+'use strict';
+const salesTeam = (()=>{
+ const id="sales-team", fields=[["leads", "Заявки за период", 70, "count"], ["debt", "Остаток в эквиваленте целых заявок", 0, "int"], ["people", "Менеджеры на линии", 1, "int"], ["days", "Рабочие дни одного менеджера", 20, "intpos"], ["hours", "Часы за рабочий день", 5, "hours"], ["share", "Доля времени на эти заявки, %", 60, "pct"], ["minutes", "Минут на заявку за весь цикл", 40, "pos"]];
+ const example=Object.fromEntries(fields.map(([key,,value])=>[key,value]));
+ function check(ok,msg){if(!ok) throw new Error(msg)}
+ function value(v,label,kind){
+   const t=String(v).trim().replace(',','.');
+   check((typeof v==='string'||typeof v==='number')&&/^\d{1,12}(?:\.\d{1,6})?$/.test(t),'Заполните «'+label+'». Введите число от нуля с точностью до шести знаков.');
+   const x=Number(t);
+   check(x<=1e10,'Слишком большое значение в поле «'+label+'».');
+   if(kind.includes('int'))check(Number.isSafeInteger(x),'В поле «'+label+'» нужно целое число.');
+   if(kind.includes('pos'))check(x>0,'В поле «'+label+'» требуется число больше нуля.');
+   if(kind==='pct')check(x<=100,'Процент в поле «'+label+'» превышает 100.');
+   if(kind==='hours')check(x<=24,'Проверьте часы в рабочем дне.');
+   return x;
+ }
+ function calculate(data){
+   check(data&&typeof data==='object'&&!Array.isArray(data),'Нужен объект со значениями полей.');
+   check(Object.keys(data).every(k=>Object.hasOwn(example,k)),'Проверьте список полей по --fields.');
+   const n=Object.fromEntries(fields.map(([k,label,,kind])=>[k,value(data[k],label,kind)]));
+   const result={};
+   const add=(key,label,v,unit='')=>{
+    check(v===null||Number.isFinite(v)&&Math.abs(v)<=Number.MAX_SAFE_INTEGER,'Слишком большой результат. Проверьте единицы и масштаб.');
+    result[key]={label,value:v===null?null:Number(v.toFixed(6)),unit};
+   };
+
+   const M=1000000n;
+   const scaled=x=>{const [i,f='']=String(x).split('.');return BigInt(i)*M+BigInt(f.padEnd(6,'0'))};
+   const ceil=(a,b)=>Number((a+b-1n)/b);
+
+   const capacity=BigInt(n.days)*scaled(n.hours)*60n*scaled(n.share);
+   const need=scaled(n.leads)+scaled(n.debt);
+   const one=scaled(n.minutes)*M*100n;
+   const total=capacity*BigInt(n.people);
+   const required=BigInt(ceil(need,M))*M*scaled(n.minutes)*100n;
+   const available=Number(total/one),demand=ceil(need,M);
+   add('balance','Запас по заявкам',available-demand);
+   add('demand','Нагрузка с остатком, округлена вверх',demand);
+   add('time','Доступно команде',Number(total)/1e14,'мин');
+   add('limit','Целых заявок за период',available);
+   add('load','Загрузка по времени',total?100*Number(required)/Number(total):null,'%');
+   add('needed','Менеджеров для этого объёма',!need?0:capacity?ceil(required,capacity):null);
+   add('deficit','Нужно дополнительных минут',Number(required>total?required-total:0n)/1e14,'мин');
+
+   return result;
+ }
+ return {id,fields,example,calculate};
+})();
+if(typeof module!=='undefined'){
+ module.exports=salesTeam;
+ if(require.main===module){
+  try{
+   const arg=process.argv[2];
+   if(arg==='--fields')console.log(JSON.stringify(salesTeam.fields,null,2));
+   else{
+    const input=arg==='--example'?salesTeam.example:JSON.parse(arg);
+    console.log(JSON.stringify({mode:arg==='--example'?'demo':'scenario',input,metrics:salesTeam.calculate(input)},null,2));
+   }
+  }catch(e){console.error(e instanceof SyntaxError?'Передайте --example, --fields или объект JSON.':e.message);process.exitCode=2}
+ }
+}
+
+'use strict';
+const unitEconomics = (()=>{
+ const id="unit-economics", fields=[["paid", "Новые плательщики", 10, "count"], ["cost", "Все расходы на привлечение, ₽", 150000, "money"], ["price", "Первая оплата после возвратов, ₽", 50000, "money"], ["direct", "Основные затраты на заказ, ₽", 25000, "money"], ["extra", "Другие переменные на заказ, ₽", 5000, "money"], ["fixed", "Прочие постоянные за период, ₽", 40000, "money"]];
+ const example=Object.fromEntries(fields.map(([key,,value])=>[key,value]));
+ function check(ok,msg){if(!ok) throw new Error(msg)}
+ function value(v,label,kind){
+   const t=String(v).trim().replace(',','.');
+   check((typeof v==='string'||typeof v==='number')&&/^\d{1,12}(?:\.\d{1,6})?$/.test(t),'Заполните «'+label+'». Введите число от нуля с точностью до шести знаков.');
+   const x=Number(t);
+   check(x<=1e10,'Слишком большое значение в поле «'+label+'».');
+   if(kind.includes('int'))check(Number.isSafeInteger(x),'В поле «'+label+'» нужно целое число.');
+   if(kind.includes('pos'))check(x>0,'В поле «'+label+'» требуется число больше нуля.');
+   if(kind==='pct')check(x<=100,'Процент в поле «'+label+'» превышает 100.');
+   if(kind==='hours')check(x<=24,'Проверьте часы в рабочем дне.');
+   return x;
+ }
+ function calculate(data){
+   check(data&&typeof data==='object'&&!Array.isArray(data),'Нужен объект со значениями полей.');
+   check(Object.keys(data).every(k=>Object.hasOwn(example,k)),'Проверьте список полей по --fields.');
+   const n=Object.fromEntries(fields.map(([k,label,,kind])=>[k,value(data[k],label,kind)]));
+   const result={};
+   const add=(key,label,v,unit='')=>{
+    check(v===null||Number.isFinite(v)&&Math.abs(v)<=Number.MAX_SAFE_INTEGER,'Слишком большой результат. Проверьте единицы и масштаб.');
+    result[key]={label,value:v===null?null:Number(v.toFixed(6)),unit};
+   };
+
+   const M=1000000n;
+   const scaled=x=>{const [i,f='']=String(x).split('.');return BigInt(i)*M+BigInt(f.padEnd(6,'0'))};
+   const ceil=(a,b)=>Number((a+b-1n)/b);
+
+   const per=scaled(n.price)-scaled(n.direct)-scaled(n.extra),total=scaled(n.cost)+scaled(n.fixed);
+   const margin=Number(per)/1e6;
+   const net=k=>Number(scaled(k)*per-total*M)/1e12;
+   add('net','Результат после учтённых затрат',net(n.paid),'₽');
+   add('gross','Выручка',n.paid*n.price,'₽');
+   add('margin','Вклад заказа до привлечения',margin,'₽');
+   add('cac','Стоимость привлечения клиента',n.paid?n.cost/n.paid:null,'₽');
+   add('per','Вклад заказа после привлечения',n.paid?margin-n.cost/n.paid:null,'₽');
+   add('after','Остаётся до постоянных затрат',net(n.paid)+n.fixed,'₽');
+   add('threshold','Заказов для покрытия затрат',per>0n?ceil(total,per):null);
+   add('ceiling','Предельный CAC при данном объёме',n.paid?margin-n.fixed/n.paid:null,'₽');
+   add('oneLess','Если на одну оплату меньше',n.paid>=1?net(Number((n.paid-1).toFixed(6))):null,'₽');
+
+   return result;
+ }
+ return {id,fields,example,calculate};
+})();
+if(typeof module!=='undefined'){
+ module.exports=unitEconomics;
+ if(require.main===module){
+  try{
+   const arg=process.argv[2];
+   if(arg==='--fields')console.log(JSON.stringify(unitEconomics.fields,null,2));
+   else{
+    const input=arg==='--example'?unitEconomics.example:JSON.parse(arg);
+    console.log(JSON.stringify({mode:arg==='--example'?'demo':'scenario',input,metrics:unitEconomics.calculate(input)},null,2));
+   }
+  }catch(e){console.error(e instanceof SyntaxError?'Передайте --example, --fields или объект JSON.':e.message);process.exitCode=2}
+ }
+}
+
+'use strict';
+const forms=[
+ ['custdev','CustDev','Разбор интервью','Вспомните последний случай, когда покупатель искал решение. Запишите, что случилось и что он сделал.',[
+ ['source','Код и дата разговора','Интервью 01 · 3 июня, учебный пример'],
+ ['role','Кто принимал решение','Руководитель отдела продаж'],
+ ['event','Что произошло перед поиском решения','после выставки три звонка остались без ответа'],
+ ['before','Как обходились до этого','ручная сверка звонков с CRM'],
+ ['action','Что человек сделал в тот день','Выгрузил журнал, нашёл пропуски и распределил звонки между менеджерами.'],
+ ['quote','Точная реплика, если разрешена','По двум звонкам я так и не понял, кто должен был перезвонить.'],
+ ['status','Чем закончился эпизод','Решили своими силами',['Купили','Выбрали другого','Решили своими силами','Отложили','Пока неизвестно']]],'Если интервью ещё не было, начните с вопросов в карте разговора. Используйте один обезличенный эпизод. Отдельный разговор можно сохранить в своём файле.'],
+ ['jtbd','JTBD','Задача покупателя','Из-за чего человек стал искать другой способ работы? Проверьте, можно ли описать задачу без названия продукта.',[
+ ['event','Пусковое событие'],['need','Что нужно сделать · глагол','найти звонки без ответственного до конца смены'],
+ ['outcome','Для чего · со слова действия','вернуть обращения в работу до ухода клиента'],
+ ['criterion','Как клиент проверит результат','По каждому пропуску видны ответственный и статус перезвона.'],
+ ['attract','Что привлекает в новом способе','Можно увидеть все исключения в одном списке.'],
+ ['barrier','Что мешает сменить способ','Команда не хочет менять действующую CRM.'],
+ ['habit','Что удерживает в старом процессе','Старший менеджер уже умеет сверять выгрузку.'],
+ ['counter','Какое ещё объяснение возможно','Отчёт нужен только к совещанию у директора.']],'Сверьте гипотезу с фактическим действием. Если действие расходится со словами, уточните причину.'],
+ ['segments','Сегментация','Кому предложить решение','Сравните две ситуации покупки. Опишите признак, по которому менеджер поймёт, кому подходит предложение.',[
+ ['a','Первая группа','Отделы с пропущенными обращениями'],
+ ['ain','Включить, если…','Есть журнал звонков и действующая CRM, теряется ответственный.'],
+ ['aout','Исключить, если…','Нужно выбрать CRM с нуля.'],
+ ['ach','Где найти и чем подтвердить','Разборы пропусков на встречах руководителей. Основание — один учебный эпизод.'],
+ ['b','Вторая группа','Команды перед переносом данных'],
+ ['bin','Включить, если…','Согласован переход между двумя CRM.'],
+ ['bout','Исключить, если…','Перенос не планируется.'],
+ ['bch','Где найти и чем подтвердить','Запросы на миграцию. Предстоит проверить гипотезу.'],
+ ['focus','Приоритет проверки','Первая',['Первая','Вторая','Сначала уточнить']],
+ ['reason','Почему начнём здесь','На встрече с РОПом можно сверить случай по журналу.']],'При пересечении спросите, какую задачу клиенту нужно принять первой. По числу интервью нельзя оценить долю рынка.'],
+ ['competitors','Конкуренты','С чем сравнивают','Проверьте, почему клиент может оставить всё как есть. Для сравнения возьмите один критерий и одинаковый объём работ.',[
+ ['criterion','Критерий выбора'],['before','Текущий способ'],
+ ['current','Чем он удобен и что не закрывает','Можно сверить данные без закупки. Проверка зависит от одного человека.'],
+ ['rival','Другая альтернатива','Отчёт внутри телефонии'],
+ ['claim','Что обещает поставщик','Показывает перечень непринятых звонков.'],
+ ['reference','Где и когда увидели предложение','Учебная карточка поставщика · 5 июня'],
+ ['unknown','Что осталось проверить','Как отражён повторный звонок, если в CRM две сделки?'],
+ ['skip','Когда проще отложить покупку','При редких пропусках руководитель справляется сам.']],'Проверяйте каждую альтернативу на одной и той же задаче. Пометка «неизвестно» оставляет вопрос открытым.'],
+ ['positioning','Позиционирование','Что предложить клиенту','Сформулируйте, для кого работает решение, какую работу берёте на себя и чем подтвердите обещание.',[
+ ['product','Название решения','Сверка звонков и сделок'],
+ ['need','Что нужно сделать · глагол'],['method','Как вы это делаете','Сопоставляем звонки с карточками и выписываем пропуски.'],
+ ['proof','Что можно показать','Демонстрационная таблица со статусами и ответственными.'],
+ ['evidence','Какое есть подтверждение','Макет',['Макет','Проверено на примере','Нет подтверждения']],
+ ['limit','Когда предложение не подходит','Для сверки нужны журнал телефонии и выгрузка из CRM.'],
+ ['cta','Первый шаг для клиента','Разобрать одну смену на обезличенном примере']],'Измените приоритет во вкладке «Сегментация» и проверьте, сохраняется ли смысл фразы. Макет подтверждает только замысел.'],
+ ['media-plan','Медиаплан','Каналы и первые оплаты','Задайте расходы и две конверсии для каждого канала за один период. Итоги автоматически переходят в следующие два расчёта.',mediaPlan.fields,'Общий CAC включает размещения и общие расходы. Чтобы отключить канал, заполните четыре поля нулями. Не складывайте повторные заявки на одного покупателя.',mediaPlan],
+ ['unit-economics','Юнит-экономика','Сходится ли экономика','Сколько останется при одной покупке на нового клиента? Проверьте, выдержит ли план потерю одной оплаты.',unitEconomics.fields,'Один плательщик = один первый заказ. Вклад равен сумме оплаты за вычетом переменных затрат. Порог рассчитан для заданного бюджета без роста расходов. Итог не учитывает статьи затрат, которых нет в модели.',unitEconomics],
+ ['sales-team','Отдел продаж','Хватит ли времени команде','Добавьте незаконченные заявки к новому потоку. Распределите обязанности и закрепите критерии переходов в CRM.',salesTeam.fields,'Время команды суммируется. Дробный поток округляем вверх до целой заявки. Включите повторные контакты в затраты на заявку. Средняя загрузка за период может скрывать пики по часам и дням.',salesTeam]
+];
+const roles=[['front','Кто принимает и проверяет дубли','Дежурный менеджер'],['seller','Кто ведёт сделку','Менеджер сделки'],['money','Кто подтверждает оплату','Бухгалтер'],['owner','Кто разбирает претензии и просрочки','Руководитель отдела продаж'],['deadline','Согласованный срок первого ответа','В течение 30 минут в рабочее время'],['escalate','Что делать при просрочке','Передать дежурному руководителю и назначить новую задачу.']];
+const sample={},keys={};
+for(const [id,,,,list,,,,] of forms){
+ keys[id]=list.map(f=>f[0]);
+ for(const [key,,demo] of list)if(demo!==undefined)sample[key]=String(demo);
+}
+for(const [key,,demo] of roles)sample[key]=demo;
+Object.assign(sample,{period:'Июнь · учебный месяц',channelA:'Поиск',channelB:'Тематическое размещение',unitMode:'Из медиаплана',salesMode:'Из медиаплана'});
+const modes=['Из медиаплана','Ввести отдельно'];
+function inputs(id,d){
+ const payload=Object.fromEntries(keys[id].map(key=>[key,d[key]]));
+ if((id==='unit-economics'&&d.unitMode===modes[0])||(id==='sales-team'&&d.salesMode===modes[0])){
+  let metrics;try{metrics=mediaPlan.calculate(inputs('media-plan',d))}
+  catch{throw Error('Для связанного расчёта заполните медиаплан или выберите «Ввести отдельно».')}
+  for(const k of id==='sales-team'?['leads']:['paid','cost'])payload[k]=String(metrics[k].value);
+ }
+ return payload;
+}
+const clean=v=>String(v??'').trim(),txt=(v,s='нужно уточнить')=>clean(v)||s;
+function outputs(id,d) {
+ const rows=[], add=(a,b,style='')=>rows.push([a,txt(b),style]);
+ const group=d.focus==='Первая'?clean(d.a):d.focus==='Вторая'?clean(d.b):'';
+ const chosen=txt(group,'Сегмент пока не выбран');
+ const missing=(...fields)=>fields.filter(k=>!clean(d[k])).length;
+ const same=(x,y)=>clean(x)&&clean(x).toLowerCase()===clean(y).toLowerCase();
+ if(id==='custdev'){
+  add('Эпизод',!missing('source','action','event')?txt(d.source)+' · '+txt(d.role):'Нужен разбор конкретного случая','em');
+  if(clean(d.quote))add('Записанная реплика',d.quote);
+  if(clean(d.action))add('Действие со слов участника',d.action);
+  add('Исход',d.status);
+  add('Первый вопрос',clean(d.event)?'Вспомните тот день. Что вы сделали сразу после этого?':'Когда вы в последний раз столкнулись с этой задачей? Что произошло?');
+  add('Уточните',clean(d.before)?'В какой момент прежний способ стал неудобен? Покажите, если можно, на обезличенном примере.':'Как вы справлялись с этим до того случая?');
+  add('Проверьте выбор',({'Купили':'Что в итоге оплатили и кто это согласовал? Как вы приняли работу?','Выбрали другого':'В какой момент другой вариант оказался предпочтительнее?','Решили своими силами':'Сколько времени заняла работа? Чем завершилась проверка?','Отложили':'Что вы сделали вместо покупки? Что произошло потом?'})[d.status]||'Кто ещё участвовал в выборе и к чему вы пришли?');
+ } else if(id==='jtbd'){
+  add('Гипотеза о задаче',missing('event','need','outcome')?'Уточните ситуацию, действие и цель.':'Когда '+clean(d.event)+', мне нужно '+clean(d.need)+', чтобы '+clean(d.outcome)+'.','em');
+  add('Основание',missing('source','action')?'Пока нет эпизода с источником и действием. Заполните CustDev.':clean(d.source)+' · '+clean(d.action));
+  add('Что подтолкнуло',d.event);add('Что привлекло',d.attract);add('Риск смены',d.barrier);add('Привычка',d.habit);add('Признак успеха',d.criterion);
+  add('Конкурирующее объяснение',d.counter);add('Вопрос для проверки','Что именно вы сделали с результатом и что изменилось в вашей работе?');
+ } else if(id==='segments'){
+  add('Первый тест',chosen,'em');
+  if(same(d.a,d.b)||same(d.ain,d.bin))add('Проверьте границу','У групп совпадает название или правило включения. Найдите различие в поведении или объедините их.','warn');
+  for(const k of ['a','b']){
+   add(txt(d[k],'Группа '+(k==='a'?'1':'2')),'Подходит — '+txt(d[k+'in'])+'\nИсключаем — '+txt(d[k+'out'])+'\nОснование — '+txt(d[k+'ch']));
+   if(same(d[k+'in'],d[k+'out']))add('Противоречие','Условие включения совпало с исключением.','warn');
+  }
+  if(group)add('Почему проверяем',d.reason);
+  add('Пограничный случай','Если применимы оба правила, спросите, что нужно решить первым. Не хватает данных — отложите классификацию. Одну сделку считайте один раз.');
+ } else if(id==='competitors'){
+  add('Сравниваем по одному критерию',txt(d.criterion,'Сначала сформулируйте критерий.'),'em');
+  add('Как работают сейчас',txt(d.before)+'\n'+txt(d.current));add('Что заявлено · '+txt(d.rival,'альтернатива'),d.claim);
+  add('Источник и дата',clean(d.reference)||'Нет источника. Пока это предположение.');add('Вопрос поставщику',d.unknown);
+  add('Когда клиент отложит покупку',d.skip);
+  if(same(d.rival,d.before))add('Совпадение','Сравните с другим вариантом или оставьте один способ.','warn');
+ } else if(id==='positioning'){
+  add('Гипотеза для проверки',!group||missing('product','need')?'Выберите сегмент, укажите решение и задачу.':chosen+' · '+clean(d.product)+'. Задача — '+clean(d.need)+'.','em');
+  add('Вместо чего',d.before);
+  const verified=d.evidence==='Проверено на примере'&&clean(d.proof);
+  const scope=d.focus==='Вторая'?'Сегмент изменился. Сверьте задачу и доказательство с новой ситуацией.':'Проверьте, подходит ли формулировка выбранному сегменту.';
+  add(verified?'Механизм по вашим данным':'Механизм, который предстоит проверить',d.method);
+  add('Что предъявить',verified?d.proof:(d.evidence==='Макет'&&clean(d.proof)?'Только макет. '+d.proof:'Пока нет подтверждённого примера. Не обещайте эффект.'));
+  add('Граница предложения',d.limit);add('Призыв к действию',d.cta);add('Проверка',scope+' Спросите, что получит человек и какая часть задачи останется у него.');
+ }
+ return rows;
+}
+function handoff(d){
+ return [['Первое обращение',txt(d.front)+' · Сверить источник и дубль. Повторное обращение передать владельцу сделки. Срок ответа — '+txt(d.deadline)],
+ ['Контакт и квалификация',txt(d.seller)+' · Записать задачу и участника решения. Если нет ответа, поставить следующее действие с датой.'],
+ ['Предложение',txt(d.seller)+' · Зафиксировать объём, условия и дату решения. При отказе указать причину.'],
+ ['Оплата и передача',txt(d.money)+' · Связать платёж со сделкой. '+txt(d.seller)+' передаёт согласованный объём в исполнение и проверяет, кто принял задачу.'],
+ ['Претензии и контроль',txt(d.owner)+' · Претензию передать отдельно. При просрочке — '+txt(d.escalate)],
+ ['Приёмка запуска','Сверить книгу продукта и книгу продаж. Разыграть новую заявку, повтор, недозвон, отказ, претензию и оплату. Для каждого случая проверить владельца и следующий шаг.']];
+}
+const fieldList=[...forms.flatMap(f=>f[4]),...roles,['unitMode','',null,modes],['salesMode','',null,modes]];
+const blank=()=>({...Object.fromEntries(Object.keys(sample).map(k=>[k,''])),unitMode:modes[0],salesMode:modes[0]});
+function recover(data){
+ if(!data||data.version!=='marketing-0.3.0'||!['demo','own'].includes(data.mode)||!data.values||Array.isArray(data.values)||typeof data.values!=='object')throw Error('Выберите проект версии 0.3.0.');
+ const v=data.values;
+ if(Object.keys(v).length!==Object.keys(sample).length||Object.keys(sample).some(k=>typeof v[k]!=='string'||v[k].length>600))throw Error('Набор полей проекта повреждён.');
+ if(fieldList.some(([key,,,options])=>Array.isArray(options)&&v[key]&&!options.includes(v[key]))||!modes.includes(v.salesMode)||!modes.includes(v.unitMode))throw Error('Проверьте варианты ответов в файле.');
+ return {mode:data.mode,values:{...v}};
+}
+
+
+const $=s=>document.getElementById(s), el=(tag,root,text='',cls='')=>{const a=document.createElement(tag);a.textContent=text;a.className=cls;root.append(a);return a};
+const fmt=v=>v===null?'нет базы':v!==0&&Math.abs(v)<0.000001?String(v):v.toLocaleString('ru-RU',{maximumFractionDigits:Math.abs(v)<0.01?6:2});
+const num=m=>fmt(m.value)+(m.unit&&m.value!==null?' '+m.unit:'');
+const states={demo:{...sample},own:blank()},dirty={demo:false,own:false};
+let mode='demo',index=0;const current=()=>states[mode];
+const short=['CustDev','JTBD','Сегменты','Конкуренты','Позиционирование','Медиаплан','Юнит-экономика','Отдел продаж'];
+const nextNames=['Задача покупателя','Сегменты','Конкуренты','Позиционирование','Медиаплан','Юнит-экономика','Отдел продаж'];
+forms.forEach(([id,name],j)=>{
+ const b=el('button',$('steps'));b.id='step'+j;b.type='button';el('small',b,'0'+(j+1));el('span',b,short[j]);b.onclick=()=>go(j);el('option',$('jump'),'0'+(j+1)+'  '+name).value=id;
+});
+function go(j){location.hash=forms[j][0]}
+$('jump').onchange=()=>{location.hash=$('jump').value};
+function buildFields(id,d){
+ const f=$('fields');f.replaceChildren();const list=forms[index][4];
+ function field([key,label,,type],locked=false,computed=null,compact=false){
+  const isNum=typeof type==='string',isSelect=Array.isArray(type);
+  const l=el('label',f,label,isNum?'num':'');
+  const e=el(isSelect?'select':(isNum||compact?'input':'textarea'),l);
+  e.name=key;e.autocomplete='off';e.id='f-'+key;
+  if(isSelect){
+   if(type!==modes)el('option',e,'Не выбрано').value='';
+   type.forEach(t=>el('option',e,t).value=t);
+  }else{e.maxLength=600;if(isNum)e.inputMode='decimal';else if(!compact)e.rows=2}
+  e.value=locked?(computed?.[key]??''):d[key];e.disabled=locked;
+  if(locked)e.placeholder='см. план';
+  e.addEventListener(isSelect?'change':'input',()=>{
+   d[key]=e.value;dirty[mode]=true;$('error').textContent='';
+   if(key==='salesMode'||key==='unitMode')render();else update();
+  });
+ }
+ if(index>=5)field(['period','Период и основание прогноза'],false,null,true);
+ if(index===4){
+  for(const key of ['a','b','focus'])field(forms[2][4].find(x=>x[0]===key),false,null,true);
+ }
+ const link=index===6?'unitMode':index===7?'salesMode':'';
+ if(link)field([link,'Данные о потоке',null,modes]);
+ let computed;try{if(link&&d[link]===modes[0])computed=inputs(id,d)}catch{}
+ for(const a of list){
+  if(index===5&&a[0].startsWith('budget')){
+   const k=a[0].slice(-1);field(['channel'+k,'Название канала '+(k==='A'?'А':'Б')],false,null,true);
+  }
+  if(index===5&&a[0]==='shared')el('small',f,'Общие параметры','subgroup');
+  const locked=link&&d[link]===modes[0]&&['cost','paid','leads'].includes(a[0]);
+  field(a,locked,computed,false);
+ }
+ if(index===7){el('small',f,'Роли и передача в работу','subgroup');for(const a of roles)field(a,false,null,a[0]!=='escalate')}
+}
+function render(){
+ const [id,name,title,question,,,model]=forms[index];
+ $('jump').value=id;
+ forms.forEach((x,j)=>{const b=$('step'+j);j===index?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ $('demo').setAttribute('aria-pressed',String(mode==='demo'));$('own').setAttribute('aria-pressed',String(mode==='own'));
+ $('stage').textContent='0'+(index+1)+' / 08   ·   '+name;
+ document.title=title+' · Маркетинг';$('title').textContent=title;$('question').textContent=question;
+ $('heading').textContent=['Последний выбор','Ситуация и цель','Два сегмента','Варианты решения','Проверка идеи','Бюджет на период','Один первый заказ','Время команды'][index];
+ $('rh').textContent=['Карта разговора','Почему меняют решение','Кого пригласить','Что проверить','Черновик предложения','Прогноз по двум каналам','Результат за период','План работы отдела'][index];
+ $('links').textContent='$marketing-'+id+'-ru';
+ $('back').hidden=index===0;$('next').textContent=index===7?'Скачать весь план ↓':nextNames[index]+' →';
+ $('help').textContent=(model?'Пустое поле означает, что данных пока нет. ':'Не указывайте имена и контакты. Общие поля обновляются во всех разделах. ')+forms[index][5];
+ buildFields(id,current());update();
+}
+function results(form,d){
+ const [id,,,,,,calc]=form;
+ if(!calc)return outputs(id,d);
+ let y;
+ try{y=calc.calculate(inputs(id,d))}
+ catch(e){return [['Расчёт пока недоступен',e.message,'warn'],...(id==='sales-team'?handoff(d):[])]}
+ const rows=[];const tip=x=>rows.push(['Для решения',x,'note']);
+ const metric=(k,label)=>rows.push([label||y[k].label,num(y[k]),'number',y[k].value]);
+ if(calc===mediaPlan){
+  metric('paid');metric('gap');metric('leads');metric('cost');metric('cac');metric('conversion');
+  for(const k of ['A','B']){
+   rows.push(['Канал '+(k==='A'?'А':'Б'),txt(d['channel'+k],'Название не задано'),'subtitle']);
+   for(const m of ['clicks','leads','paid','cpl','cac'])metric(m+k);
+  }
+  if(y.cacA.value===null||y.cacB.value===null)tip('Без оплат в обоих каналах сравнение цены покупателя неполно.');
+  else if(y.cacA.value!==y.cacB.value)tip('По расходам на размещение покупатель дешевле в канале '+(y.cacA.value<y.cacB.value?'А':'Б')+'. Уточните маржу и доступный объём до изменения бюджета.');
+  else tip('Стоимость покупателя по размещению совпала. Сравните вклад с заказа.');
+  if(d.salesMode===modes[0]){try{const z=salesTeam.calculate(inputs('sales-team',d));if(z.balance.value<0)tip('Прогноз превышает возможности команды. Дополнительное время — '+num(z.deficit)+'.')}catch{tip('Осталось проверить загрузку в разделе «Отдел продаж».')}}
+ }else if(calc===unitEconomics){
+  for(const k in y)metric(k);
+  if(y.margin.value<=0)tip('Вклад с заказа не положителен. Оцените состав и цену предложения до увеличения потока.');
+  else if(y.net.value<0)tip('При заданных затратах не хватает '+fmt(-y.net.value)+' ₽. Сравните цену заказа, конверсию и затраты на привлечение.');
+  else if(y.oneLess.value!==null&&y.oneLess.value<0)tip('При одной потерянной оплате результат станет отрицательным. Проверьте резерв, срок сделки и возвраты.');
+  else tip('Проверьте, как изменится вклад при росте стоимости привлечения.');
+ }else{
+  for(const k in y)metric(k);
+  tip(y.balance.value<0?'Дефицит времени — '+num(y.deficit)+'. Проверьте остаток прошлых задач и возможность перенести нагрузку между сменами до найма.':'Проверьте пики по часам и замещение на время отсутствия менеджера.');
+  rows.push(...handoff(d));
+ }
+ return rows;
+}
+function update(){
+ const o=$('output');o.replaceChildren();const d=current(),form=forms[index];
+ $('notice').textContent=mode==='demo'?'Учебные данные':'Ваши данные · локально';
+ if(index>=5){const s=el('small',o,clean(d.period)||'Период не указан');s.style.display='block';s.style.marginBottom='14px'}
+ for(const [i,[a,b,style,val]] of results(form,d).entries()){
+  if(style==='number'){
+   if(!i){el('small',o,a);el('div',o,b,'amount'+(val<0?' warn':''))}
+   else {const r=el('div',o,'','calc');el('span',r,a);el('b',r,b)}
+   if(a==='Загрузка по времени'&&val!==null){const bar=el('div',o,'','track');const fill=el('div',bar);fill.style.width=Math.min(100,val)+'%';if(val>100)fill.style.background='#962c00'}
+  }else if(style==='note')el('div',o,b,'note');
+  else{const r=el('div',o,'','row '+(style||''));el('small',r,a);el('p',r,b)}
+ }
+ if(index===5){
+  const sub=el('div',o,'','note');sub.textContent='Клики = размещение / цена клика. Для заявок и оплат последовательно применяем конверсии. Суммы считаем до округления.';
+ }
+}
+function report(d){
+ const text=['Маркетинг · От интервью до продаж',mode==='demo'?'Учебный пример с учётом правок':'Рабочие гипотезы и прогноз по введённым данным','Данные не проверены автоматически.',''];
+ text.push('КРАТКО ДЛЯ РЕШЕНИЯ', 'Период — '+txt(d.period),'Сегмент — '+(d.focus==='Первая'?txt(d.a):d.focus==='Вторая'?txt(d.b):'нужно выбрать'), 'Задача — '+txt(d.need),'Предложение — '+txt(d.product),'Первый шаг — '+txt(d.cta));
+ for(const form of forms.slice(5)){
+   const label=form[1], origin=form[0]==='media-plan'?'прогноз':form[0]==='sales-team'?d.salesMode:d.unitMode;
+   const result=results(form,d);
+   text.push(label+' ('+origin+') · '+result[0][0]+' — '+result[0][1]);
+   for(const row of result.filter(x=>x[2]==='note'))text.push(row[1]);
+ }
+ text.push('','Все разделы ниже содержат введённые данные и допущения.','');
+ for(const [i,form] of forms.entries()){
+  const [id,name,,,,rule,calc]=form;
+  text.push('0'+(i+1)+'  '+name.toUpperCase(),'');
+  let v=d;
+  if(calc){
+   text.push('Период — '+txt(d.period));
+   if(i===5)text.push('А — '+txt(d.channelA),'Б — '+txt(d.channelB));
+   else text.push('Основа — '+d[i===6?'unitMode':'salesMode']);
+   try{v=inputs(id,d)}catch{v={...d};if(i===6){v.paid='';v.cost=''}if(i===7)v.leads=''}
+  }
+  for(const [k,label] of form[4])text.push(label+' — '+txt(v[k]));
+  if(i===7)for(const [k,label] of roles)text.push(label+' — '+txt(d[k]));
+  text.push('',...results(form,d).map(([a,b])=>a+' — '+b),'',rule,'');
+ }
+ return text.join('\n');
+}
+function save(name,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download='marketing-'+mode+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+}
+$('report').onclick=()=>save('-plan.txt',report(current()));
+$('save').onclick=()=>save('-project.json',JSON.stringify({version:'marketing-0.3.0',mode,values:current()},null,2));
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  if(file.size>500000)throw Error('Файл больше 500 КБ. Выберите сохранённый проект.');
+  const p=recover(JSON.parse(await file.text()));
+  if(dirty[p.mode]&&!confirm('Заменить текущие данные режима «'+(p.mode==='demo'?'Пример B2B':'Свой проект')+'» данными из файла?'))return;
+  mode=p.mode;states[mode]=p.values;dirty[mode]=false;render();$('error').textContent='Проект открыт.';
+ }catch(err){$('error').textContent=err instanceof SyntaxError?'Выберите корректный JSON.':err.message}
+};
+$('open').onclick=()=>$('file').click();
+for(const x of ['demo','own'])$(x).onclick=()=>{mode=x;$('error').textContent='';render()};
+$('back').onclick=()=>go(index-1);
+$('next').onclick=()=>index===7?$('report').click():go(index+1);
+$('scrollResult').onclick=()=>{$('right').focus();$('right').scrollIntoView()};
+function route(){index=Math.max(0,forms.findIndex(f=>f[0]===location.hash.slice(1)));render();scrollTo(0,0)}
+window.onhashchange=route;route();
+
+</script></body></html>

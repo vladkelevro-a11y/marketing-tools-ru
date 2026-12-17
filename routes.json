@@ -1,0 +1,57 @@
+[
+  {
+    "id": "pdf-html",
+    "name": "Что вынести из PDF на сайт",
+    "guide": "tools/pdf-html/README.md",
+    "blog": "https://xn--80akojlxd.xn--p1ai/blog/pdf-katalog-i-html-dlya-b2b-sajta",
+    "service": "https://xn--80akojlxd.xn--p1ai/service/dev-corporate",
+    "related": {
+      "further": "https://xn--80akojlxd.xn--p1ai/blog/marketing-proizvoditelya-oborudovaniya",
+      "term": "https://xn--80akojlxd.xn--p1ai/glossary/icp",
+      "case": "https://xn--80akojlxd.xn--p1ai/case/enteza-marketingovaya-strategiya",
+      "industry": "https://xn--80akojlxd.xn--p1ai/industry/production/equipment",
+      "research": "https://xn--80akojlxd.xn--p1ai/issledovaniya/marketing-proizvodstva"
+    }
+  },
+  {
+    "id": "call-crm",
+    "name": "Приёмка голосового ИИ",
+    "guide": "tools/call-crm/README.md",
+    "blog": "https://xn--80akojlxd.xn--p1ai/blog/golosovoy-ii-menedzher-zvonok-crm",
+    "service": "https://xn--80akojlxd.xn--p1ai/service/ai-sales-manager",
+    "related": {
+      "further": "https://xn--80akojlxd.xn--p1ai/blog/priemka-crm-posle-vnedreniya",
+      "term": "https://xn--80akojlxd.xn--p1ai/glossary/funnel",
+      "industry": "https://xn--80akojlxd.xn--p1ai/industry/auto/service-station",
+      "research": "https://xn--80akojlxd.xn--p1ai/issledovaniya/marketing-avtoservisov"
+    }
+  },
+  {
+    "id": "catalog",
+    "name": "Товар от фильтра до заказа",
+    "guide": "tools/catalog/README.md",
+    "blog": "https://xn--80akojlxd.xn--p1ai/blog/harakteristiki-tovarov-v-internet-magazine",
+    "service": "https://xn--80akojlxd.xn--p1ai/service/dev-ecommerce",
+    "related": {
+      "further": "https://xn--80akojlxd.xn--p1ai/blog/priemka-internet-magazina",
+      "term": "https://xn--80akojlxd.xn--p1ai/glossary/cr",
+      "case": "https://xn--80akojlxd.xn--p1ai/case/dinamik-audio-tuning-redizayn",
+      "industry": "https://xn--80akojlxd.xn--p1ai/industry/ecommerce/electronics",
+      "research": "https://xn--80akojlxd.xn--p1ai/issledovaniya/marketing-elektroniki"
+    }
+  },
+  {
+    "id": "offer-route",
+    "name": "Путь от задачи до заявки",
+    "guide": "tools/offer-route/README.md",
+    "blog": "https://xn--80akojlxd.xn--p1ai/blog/marketing-korporativnogo-obucheniya-b2b",
+    "service": "https://xn--80akojlxd.xn--p1ai/service/dev-hub",
+    "related": {
+      "further": "https://xn--80akojlxd.xn--p1ai/blog/razrabotka-korporativnogo-sajta-b2b",
+      "term": "https://xn--80akojlxd.xn--p1ai/glossary/jtbd",
+      "case": "https://xn--80akojlxd.xn--p1ai/case/silnaya-pozitsiya-shkola-peregovorov",
+      "industry": "https://xn--80akojlxd.xn--p1ai/industry/edtech/corporate",
+      "research": "https://xn--80akojlxd.xn--p1ai/issledovaniya/marketing-korporativnogo-obucheniya"
+    }
+  }
+]

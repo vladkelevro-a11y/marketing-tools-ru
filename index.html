@@ -1,0 +1,285 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Маркетинг · Практикум</title>
+<style>
+:root{--paper:#f4f1eb;--ink:#1a1814;--line:#cfc9bc;--orange:#e87900;--dark:#934600;--grey:#605b54}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 Arial,sans-serif}main,header,footer{margin:auto;width:min(94%,1360px)}header,footer,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding:21px 0}.brand{font:26px Georgia,serif;letter-spacing:-.8px}.brand b{color:var(--orange);font-family:Arial;font-weight:900}
+small,.tag,h3,.label{font:12px/1.45 'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--grey);font-weight:600}.tag{color:var(--dark)}h1,h2,p,h3{margin:0}a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--orange)}header a{font-size:15px}button,select,input{color:inherit;font:inherit;border-radius:3px;border:1px solid var(--line);background:#fffcf7}button,a,select{cursor:pointer}button{padding:10px 14px;line-height:1.3}button:disabled{opacity:.49;cursor:default}button:enabled:hover,select:hover,input:hover{border-color:var(--orange)}:focus-visible{outline:3px solid #a45606;outline-offset:3px}.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#4c4031}
+main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,70px);padding:34px 0}aside{border-right:1px solid var(--line);padding-right:20px}nav button{border:0;display:flex;text-align:left;gap:13px;align-items:center;width:100%;padding:9px 8px;background:none;font-size:15px}nav button small{font-weight:400}nav h3{margin:16px 8px 5px}nav h3:first-child{margin-top:0}nav button:is(:hover,[aria-current]){background:#e8e2d8}nav button[aria-current]{box-shadow:inset 3px 0 var(--orange);font-weight:bold}nav button[aria-current] small{color:var(--dark)}
+select,.mobile{display:none}article{min-width:0}h1{font:normal clamp(34px,4vw,63px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:14px 0 12px;text-wrap:balance}#question{font-size:clamp(17px,1.6vw,21px);line-height:1.38;max-width:770px;color:#514d46}section{margin-top:26px;display:grid;grid-template-columns:1fr 1.07fr;border:1px solid var(--ink);background:#faf8f4}
+#panel,#results{padding:clamp(18px,2.1vw,34px);min-width:0}#results{background:#eae5dc;border-left:1px solid var(--ink)}.row{gap:15px;flex-wrap:nowrap}label.row{min-height:54px;border-bottom:1px solid #e1dcd2;font-size:15px;padding:6px 0}label.wide{display:block;padding:7px 0;font-size:15px}.wide input{width:100%;margin-top:4px;text-align:left}input{padding:9px 10px;text-align:right;width:116px;max-width:100%;font-variant-numeric:tabular-nums}.amount{display:flex;align-items:center;flex:none;gap:7px}.amount span{font-size:13px;width:22px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px}
+.reset{border:0;background:none;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;padding:8px 0}.reset:hover{color:var(--dark)}#fields{margin-top:9px}#mode{font:14px Arial;color:var(--dark)}#out{margin-top:17px;overflow-wrap:anywhere}#out p{margin-top:11px}#out .row{padding:12px 0;border-top:1px solid #cbc3b7;align-items:baseline;font-size:15px}#out strong{font-weight:500;white-space:normal;text-align:right;font-variant-numeric:tabular-nums;flex-shrink:0;max-width:54%}#out .big{font:normal clamp(33px,4vw,58px)/1.14 Georgia,serif;letter-spacing:-.035em;margin:6px 0 19px;overflow-wrap:anywhere}#out .answer{font-size:clamp(24px,2.4vw,36px)}.delta{color:#803e00;font-size:13px;display:block;margin:3px 0 12px}.error{color:#8c2011}.bars{margin:14px 0 22px}.track{height:8px;background:#d4cec4;margin-top:6px}.track div{height:100%;background:var(--orange)}.bars .track:last-child div{background:#423c32}.bars p{font-size:14px}#hint{font:14px/1.4 Arial;display:block;margin-top:13px;color:#4e473d}
+#notes{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:22px 0 0}#notes p{font-size:15px;margin-top:8px;color:#48433c}.sub{font-weight:bold;margin-bottom:8px}fieldset{padding:14px 0;border:0;border-top:1px solid var(--line);margin:10px 0 0;font-size:15px;min-width:0}legend{padding:0 4px 0 0;line-height:1.36}fieldset label{display:inline-flex;align-items:center;gap:5px;margin-right:12px;font-size:14px;cursor:pointer;min-height:30px}input[type=radio]{width:17px;height:17px;accent-color:#a45606;margin:0}footer{border-top:1px solid var(--line);padding:20px 0 32px;font-size:14px;color:var(--grey)}[hidden]{display:none!important}
+@media(max-width:1050px){aside{display:none}main{display:block;max-width:930px;padding-top:23px}select{margin-bottom:23px;display:block;padding:12px;width:100%;max-width:100%}}
+@media(max-width:720px){header,footer,main{width:91%}header{padding:15px 0}.brand{font-size:22px}header small{display:none}header a{font-size:14px}h1{font-size:37px}section,#notes{grid-template-columns:minmax(0,1fr);gap:0}#results{border-left:0;border-top:1px solid var(--ink)}.mobile{display:inline-block}#notes{gap:16px}section{margin-top:20px}.amount input{width:98px;font-size:16px}label.row{font-size:14px;gap:5px}#out .big{font-size:41px}#out .answer{font-size:28px}#results:focus-visible{outline-offset:-3px}#question{font-size:17px}}
+@media(max-width:370px){label.row{flex-wrap:wrap}.amount input{width:112px}.amount{margin-left:auto}label{overflow-wrap:anywhere}.brand{font-size:21px}h1{font-size:33px}}
+</style></head><body>
+<header><div class="brand"><b>✳</b> Маркетинг</div><a href="strategy.html">От интервью до продаж · 8 шагов ↗</a><a href="practice.html">Практикум ↗</a></header>
+<main><aside><nav aria-label="Инструменты"></nav></aside>
+<article><noscript>Для расчётов включите JavaScript. Формулы есть в справочнике комплекта.</noscript>
+<select aria-label="Выбор инструмента" id="pick"></select>
+<div class="tag" id="tag"></div><h1></h1><p id="question"></p>
+<section>
+<div id="panel"><div class="bar"><h3 id="heading">Данные</h3><span id="mode"></span></div><div id="fields"></div>
+<div class="actions"><button class="primary" id="base">Запомнить вариант</button><button class="mobile" id="go">К результату ↓</button><button class="reset" id="reset">Вернуть пример</button></div><span id="hint"></span></div>
+<div id="results" tabindex="-1"><h3 id="resultname">Результат</h3><div aria-live="polite" id="out"></div><div class="actions"><button id="save">Скачать расчёт ↓</button><button id="drop" class="reset" hidden>Забыть вариант</button></div></div>
+</section>
+<div id="notes"><div><h3 id="ruleTitle">Как считаем</h3><p id="rule"></p></div><div><h3>Что учесть</h3><p id="limit"></p></div></div>
+</article></main>
+<footer><span>Данные остаются на устройстве. Перед уходом со страницы скачайте результат.</span><a href="practice.html">Перейти к практикуму ↗</a></footer>
+<script>
+'use strict';
+// Одни формулы для браузера и командной строки. Денежные значения в рублях.
+const models = (() => {
+ const unit={r:'₽',n:'шт.',p:'%',f:'раз'};
+ function requireThat(ok,why){if(!ok)throw new Error(why)}
+ const ratio=(x,y)=>y>0?x/y:null;
+ const share=(x,y)=>ratio(100*x,y);
+ const list={};
+ // Десятичные входы масштабируем до целых. Округление вверх — только после точного деления.
+ const M=1000000n;
+ const scaled=x=>{const [w,f='']=String(x).split('.');return BigInt(w)*M+BigInt(f.padEnd(6,'0'))};
+ const up=(a,b)=>Number((a+b-1n)/b);
+ function model(id,group,title,question,fields,rule,limit,compute){
+   fields=fields.map(([id,name,kind,demo])=>({id,name,unit:unit[kind],kind,demo}));
+   list[id]={id,group,title,question,fields,rule,limit,example:Object.fromEntries(fields.map(f=>[f.id,f.demo])),compute};
+ }
+ model('plan','План','План продаж','Сколько обращений потребуется для заданного числа оплат?',
+ [['orders','Цель по оплатам','n',30],['qualified','Доля целевых обращений','p',60],['close','Целевые → оплата','p',25],['cpl','Цена любого обращения','r',950]],
+ 'Разделите цель на долю оплат, округлите вверх. Разделите результат на долю целевых и снова округлите вверх. Число обращений умножьте на их цену.',
+ 'Это план при заданных конверсиях. Учитывайте срок сделки и доступную загрузку команды. Стоимость ведения включайте отдельно.',
+ (o,q,s,p)=>{requireThat(q>0&&s>0,'Для обратного расчёта обе конверсии должны быть больше нуля.');
+ const t=up(BigInt(o)*100n*M,scaled(s)),n=up(BigInt(t)*100n*M,scaled(q));
+ return [['Нужно обращений',n,'шт.'],['Из них целевых',t,'шт.'],['Бюджет на трафик',n*p,'₽']];});
+ model('ceiling','План','Предел цены заявки','Сколько можно платить за обращение с учётом ведения кампании?',
+ [['check','Средняя оплаченная сумма','r',25000],['variable','Переменные расходы на заказ','r',14000],['reserve','Оставить с заказа после маркетинга','r',4000],['cr','Обращения → оплаты','p',15],['leads','План обращений','n',200],['fee','Ведение за период','r',50000]],
+ 'Вычтите переменные расходы и нужный остаток из чека. Умножьте разницу на долю оплат и вычтите ведение в расчёте на обращение.',
+ 'Для одной группы обращений и первых оплат. Отрицательный предел означает, что при этих условиях цель недостижима даже с бесплатным трафиком.',
+ (c,v,r,p,l,f)=>{requireThat(l>0,'Нужен положительный план обращений для распределения расходов.');let x=(c-v-r)*p/100-f/l;
+ return [['Предел CPL по трафику',x,'₽'],['Ожидаемые оплаты',l*p/100,'шт.'],['Остаток на трафик',x*l,'₽']];});
+ model('romi','Каналы','Окупаемость маркетинга','Что остаётся от оплаченных заказов после расходов на привлечение?',
+ [['revenue','Выручка после возвратов','r',900000],['cost','Переменные расходы этих заказов','r',540000],['media','Расходы на рекламу','r',150000],['other','Остальные расходы маркетинга','r',50000],['new','Новые платящие клиенты','n',40]],
+ 'ROMI = (выручка − переменные расходы − маркетинг) / маркетинг × 100%. В маркетинг входят реклама и сопутствующие расходы. ROAS = выручка / реклама.',
+ 'Берите одну группу привлечённых клиентов и единое окно оплаты. Для CAC нужны расходы именно на привлечение. При смешении с удержанием не используйте этот CAC. Приписанная каналу выручка сама по себе не доказывает причинный эффект.',
+ (r,c,m,o,n)=>[['ROMI',share(r-c-m-o,m+o),'%'],['Вклад после маркетинга',r-c-m-o,'₽'],['CAC по маркетинговым расходам',ratio(m+o,n),'₽'],['ROAS',ratio(r,m),'×']]);
+ model('mix','Каналы','Сравнение каналов','У какого канала дешевле новый платящий клиент?',
+ [['spendA','Канал А · привлечение','r',90000],['leadsA','А · обращения','n',180],['newA','А · новые клиенты','n',6],['spendB','Канал Б · привлечение','r',90000],['leadsB','Б · обращения','n',90],['newB','Б · новые клиенты','n',12]],
+ 'Делите все расходы на привлечение отдельно на число обращений и на число новых клиентов. Разница считается как CAC канала А минус CAC канала Б.',
+ 'Сравнивайте одинаковые окна и устраняйте дубли. Маржа, объём продаж и предельная цена следующего клиента могут изменить решение о бюджете.',
+ (a,l,c,b,k,d)=>{requireThat(c<=l&&d<=k,'Клиентов из обращений не может быть больше, чем обращений в том же канале.');return [['Разница CAC · А минус Б',c&&d?a/c-b/d:null,'₽'],['CAC · А',ratio(a,c),'₽'],['CAC · Б',ratio(b,d),'₽'],['Обращение · А',ratio(a,l),'₽'],['Обращение · Б',ratio(b,k),'₽']];});
+ model('contact','Продажи','Потери на первом контакте','Сколько оплат можно дополнительно получить, если чаще связываться с клиентами?',
+ [['leads','Уникальные заявки','n',400],['reached','Удалось связаться','n',240],['paid','Из них оплатили','n',36],['target','Целевая доля контакта','p',80],['margin','Маржинальный доход с оплаты','r',5000]],
+ 'Конверсия после контакта = оплаты / состоявшиеся контакты. Применяем её к изменению числа контактов и умножаем на доход с оплаты.',
+ 'Нужны заявки одной группы. Ожидаемое изменение может быть дробным или отрицательным. Труднодоступные клиенты могут покупать с другой частотой. Расходы на обработку оцените отдельно.',
+ (l,c,s,t,g)=>{requireThat(l>=c&&c>=s&&c>0,'Проверьте порядок — заявки ≥ контакты ≥ оплаты. Нужен хотя бы один контакт.');let extra=l*t/100-c;return [['Изменение числа оплат',extra*s/c,'шт.'],['Изменение контактов',extra,'шт.'],['Оплатили после контакта',share(s,c),'%'],['Изменение вклада',extra*s/c*g,'₽']];});
+ model('visits','Продажи','От записи до визита','Какова цена первого оплаченного визита?',
+ [['cost','Расходы канала','r',72000],['booked','Записи из этого канала','n',120],['visits','Состоявшиеся визиты','n',80],['first','Первые оплаченные визиты','n',48]],
+ 'Стоимость этапа = затраты / число записей, визитов или первых оплат. Доля несостоявшихся визитов = 100% × (записи − визиты) / записи.',
+ 'Завершите период наблюдения. Склейте переносы и повторы. Если канал обслуживает и постоянных клиентов, это условная стоимость первой оплаты при отнесении всех расходов на неё.',
+ (a,b,c,d)=>{requireThat(d<=c&&c<=b,'Нужен порядок — все записи ≥ визиты ≥ первые оплаченные визиты.');return [['Первый оплаченный визит',ratio(a,d),'₽'],['Запись',ratio(a,b),'₽'],['Визит',ratio(a,c),'₽'],['Несостоявшиеся визиты',share(b-c,b),'%']];});
+ model('promo','План','Скидка и объём','Сколько продаж нужно, чтобы скидка сохранила суммарную маржу?',
+ [['price','Цена до скидки','r',6000],['cost','Переменные расходы на единицу','r',3600],['discount','Скидка','p',15],['units','Продажи без акции','n',100],['campaign','Дополнительные расходы акции','r',15000]],
+ 'Разделите старую суммарную маржу вместе с затратами акции на новую маржу с единицы. Округлите вверх до целой продажи.',
+ 'Состав заказа и переменные расходы считаем неизменными. Сверьте необходимый объём с запасами и пропускной способностью.',
+ (p,c,d,n,b)=>{const unit=scaled(p)*(100n*M-scaled(d))-100n*M*scaled(c);const a=Number(unit)/1e14;requireThat(unit>0n,'При такой скидке маржа на единицу не положительна. Рост объёма не компенсирует скидку.');const m=up(((scaled(p)-scaled(c))*BigInt(n)+scaled(b))*100n*M,unit);return [['Нужно продаж',m,'шт.'],['Дополнительно',m-n,'шт.'],['Маржа с единицы после скидки',a,'₽'],['Прирост объёма',share(m-n,n),'%']];});
+ model('cohort','Каналы','Повторные покупки','Покрыла ли группа новых покупателей расходы на привлечение к выбранной дате?',
+ [['clients','Новые клиенты в начале периода','n',100],['spend','Их привлечение','r',380000],['first','Вклад первых заказов','r',310000],['repeat','Вклад повторных заказов','r',130000],['retention','Расходы на удержание','r',20000]],
+ 'Сложите маржинальный доход первых и повторных заказов, вычтите удержание. Разделите на число клиентов и сравните со стоимостью привлечения.',
+ 'Используйте вклад после переменных затрат без двойного вычета удержания. Это наблюдаемый итог одной группы к дате среза. Будущий LTV неизвестен.',
+ (n,a,f,r,c)=>{requireThat(n>0,'Укажите размер группы больше нуля.');const v=f+r-c;return [['Вклад после привлечения',v-a,'₽'],['Вклад до привлечения на клиента',v/n,'₽'],['CAC',a/n,'₽'],['Покрытие затрат',ratio(v,a),'×']];});
+ model('seo','Поиск','Сценарий роста CTR','Как изменится число обращений при другом CTR и том же числе показов?',
+ [['views','Показы группы запросов','n',40000],['ctr','Исходный CTR','p',2.1],['target','Сценарный CTR','p',2.8],['lead','Клики → обращения','p',3],['close','Обращения → оплаты','p',20]],
+ 'Показы × разница CTR в долях = изменение кликов. Затем применяем последовательно конверсии в обращение и оплату.',
+ 'Предполагаем те же позиции, устройства, намерение пользователя и объём показов. Отделите брендовые запросы. Ожидания по обращениям и оплатам могут быть дробными.',
+ (v,x,y,c,s)=>{const n=v*(y-x)/100;return [['Изменение обращений',n*c/100,'шт.'],['Изменение кликов',n,'шт.'],['Изменение оплат',n*c*s/10000,'шт.']];});
+ model('geo','Поиск','Видимость в ИИ','Как часто компания появляется в ответах и как часто приводится ссылка на её сайт?',
+ [['asked','Попытки получить ответ','n',50],['valid','Доступные ответы','n',40],['mentions','Ответы с названием компании','n',14],['cited','Ответы со ссылкой на домен','n',6],['both','Есть и название, и ссылка','n',4]],
+ 'Каждую долю считаем от доступных ответов. Только упоминание = упоминания − пересечение. Пропущенные ответы учитываем отдельно.',
+ 'Один ответ даёт не больше одной отметки каждого типа. Сравнивайте один набор вопросов, систему, регион и режим поиска. Переходы на сайт измеряются отдельно.',
+ (a,n,m,c,b)=>{requireThat(a>=n&&n>=m&&n>=c&&b<=m&&b<=c&&m+c-b<=n,'Проверьте пересечение. Оно не может превышать каждую группу, объединение должно помещаться в доступные ответы.');return [['Ответы со ссылкой',share(c,n),'%'],['Ответы с названием',share(m,n),'%'],['Название без ссылки',m-b,'шт.'],['Ответы недоступны',a-n,'шт.']];});
+ model('test','Эксперименты','Контрольная группа','Насколько отличается доля покупателей в тестовой и контрольной группах?',
+ [['control','Люди в контрольной группе','n',2000],['base','Купили в контроле','n',100],['test','Люди в тестовой группе','n',1800],['sales','Купили в тесте','n',117],['extra','Дополнительные расходы теста','r',40500]],
+ 'Разность долей оплат в процентных пунктах = 100 × (покупатели в тесте / тестовая группа − покупатели в контроле / контрольная группа). Умножаем разницу в долях на размер тестовой группы.',
+ 'Описательная оценка. Без сопоставимости групп и проверки неопределённости причинный эффект не установлен. Цена дополнительного покупателя определена только при положительной разнице.',
+ (a,b,c,d,x)=>{requireThat(a>0&&c>0&&b<=a&&d<=c,'Проверьте размеры групп и число уникальных покупателей.');const diff=Number(BigInt(d)*BigInt(a)-BigInt(b)*BigInt(c))/(a*c);return [['Разница конверсий',100*diff,'п. п.'],['Контроль',100*b/a,'%'],['Тест',100*d/c,'%'],['Разница в покупателях',diff*c,'чел.'],['Цена дополнительного покупателя',ratio(x,diff*c),'₽']];});
+ model('event','Эксперименты','Вебинар и продажи','Сколько регистраций нужно вебинару, чтобы покрыть его расходы?',
+ [['fixed','Подготовка и проведение','r',75000],['registration','Продвижение на регистрацию','r',500],['show','Регистрация → участие','p',50],['buy','Участие → оплата','p',10],['margin','Вклад одной оплаты','r',20000]],
+ 'Умножаем доли участия и оплаты на вклад с заказа, вычитаем цену регистрации. Делим постоянные затраты на полученный остаток и округляем вверх.',
+ 'Модель для одного мероприятия. Учитывайте возвраты и задержку оплат. При росте объёма стоимость привлечения может измениться.',
+ (f,p,a,b,m)=>{const v=scaled(a)*scaled(b)*scaled(m)-scaled(p)*10000n*M*M;requireThat(v>0n,'Ожидаемый вклад за регистрацию не превышает её стоимости. Проверьте конверсии, маржу и стоимость трафика.');let n=up(scaled(f)*10000n*M*M,v);return [['Регистрации для покрытия расходов',n,'шт.'],['Ожидаемые участники',n*a/100,'чел.'],['Ожидаемые оплаты',n*a*b/10000,'шт.'],['Продвижение',n*p,'₽']];});
+ function calculate(id,input){
+  requireThat(Object.hasOwn(list,id),'Такого расчёта нет.');
+  const t=list[id];requireThat(input && typeof input==='object' && !Array.isArray(input),'Нужен объект с исходными данными.');
+  requireThat(Object.keys(input).every(k=>t.fields.some(f=>k===f.id)),'Лишние поля. Сверьте их с примером.');
+  const vals=t.fields.map(f=>{
+   let v=input[f.id];
+   if(typeof v==='string'&&/^\d{1,12}([.,]\d{1,6})?$/.test(v.trim()))v=Number(v.trim().replace(',','.'));
+   requireThat(typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e11,'Проверьте поле «'+f.name+'». Нужна величина от 0 до 100 млрд.');
+   requireThat(/^\d{1,12}(\.\d{1,6})?$/.test(String(v)),'Допустимо до шести знаков после запятой.');
+   if(f.kind==='n')requireThat(Number.isInteger(v),'«'+f.name+'» — целое число.');
+   if(f.kind==='p')requireThat(v<=100,'«'+f.name+'» — доля от 0 до 100%.');
+   return v;
+  });
+  const metrics=t.compute(...vals).map(([label,value,unit])=>{
+   requireThat(value===null||Number.isFinite(value)&&Math.abs(value)<=Number.MAX_SAFE_INTEGER,'Слишком большой результат. Уменьшите масштаб.');
+   return {label,value:value===null?null:Number(value.toFixed(8)),unit};
+  });
+  return {id,title:t.title,metrics,rule:t.rule,limit:t.limit};
+ }
+ return {list,calculate};
+})();
+if(typeof module!=='undefined'){
+ module.exports=models;
+ if(require.main===module){
+  try{
+   const [id,raw]=process.argv.slice(2);
+   if(!id||id==='list')console.log(JSON.stringify(Object.values(models.list).map(m=>({id:m.id,title:m.title,example:m.example})),null,2));
+   else if(Object.hasOwn(models.list,id)){
+     const v=raw==='--example'?models.list[id].example:JSON.parse(raw||'{}');
+     console.log(JSON.stringify({mode:raw==='--example'?'example':'provided',input:v,...models.calculate(id,v)},null,2));
+   }else throw new Error('Список расчётов доступен по команде list.');
+  }catch(err){console.error(err instanceof SyntaxError?'Проверьте формат JSON.':err.message);process.exitCode=2}
+ }
+}
+
+'use strict';
+const serviceAudit = {
+ questions:['Понятно, кому подходит услуга и с какой задачей обращаться?','Названы результаты, которые получит заказчик?','Сказано, что собрать до старта и кто это даёт?','Известны этапы и зависимости, влияющие на сроки?','Понятно, от чего зависит стоимость и за что платят отдельно?','Заказчик знает, как принять работу и где заканчивается ответственность?','Первый шаг понятен вместе с тем, что произойдёт после обращения?'],
+ steps:['Приведите пример задачи, для которой подходит услуга.','Назовите то, что передадите заказчику, и покажите образец.','Соберите список исходных данных и назначьте ответственного за каждый пункт.','Укажите, что должно произойти до следующего этапа и что может его задержать.','Разведите работу команды, внешние лицензии и рекламный бюджет. Уточните условия у владельца.','Опишите один проверяемый сценарий, критерий приёмки и исключения.','Объясните, что человек получит после нажатия кнопки и что подготовить.'],
+ audit(a){
+  if(!Array.isArray(a)||a.length!==7||a.some(x=>!['yes','no','?'].includes(x)))throw new Error('Нужны семь ответов yes, no или ?.');
+  const tasks=(v)=>a.flatMap((x,i)=>x===v?[(i+1)+'. '+this.steps[i]]:[]);
+  return {answered:a.filter(x=>x==='yes').length,missing:tasks('no'),verify:tasks('?')};
+ }
+};
+if(typeof module!=='undefined'){
+ module.exports=serviceAudit;
+ if(require.main===module){try{console.log(JSON.stringify(serviceAudit.audit(process.argv.slice(2)),null,2))}catch(e){console.error(e.message);process.exitCode=2}}
+}
+
+'use strict';
+const editorial = {
+ questions:['Есть страница для той же аудитории, задачи и результата?','Читателю нужно выбрать подрядчика или заказать услугу?','Есть конкретный вопрос клиента и проверенный материал для ответа?','На существующей странице нашли пробел или устаревший ответ?'],
+ decide(a){
+  if(!Array.isArray(a)||a.length!==4||a.some(x=>!['yes','no','?'].includes(x))) throw new Error('Нужны четыре ответа yes, no или ?.');
+  const [owns,sell,evidence,gap]=a;
+  if(owns==='?')return ['Сначала проверьте каталог','Найдите ближайшие статьи и услуги. Сравните аудиторию, задачу и действие после чтения.'];
+  if(owns==='yes'&&gap==='no')return ['Оставьте текущую страницу','Проверьте, легко ли найти ответ. При необходимости добавьте ссылку с подходящей страницы.'];
+  if(owns==='yes'&&gap==='?')return ['Найдите недостающий ответ','Сравните вопрос с заголовками и содержанием страницы. Покажите конкретный пробел перед правкой.'];
+  if(evidence!=='yes')return ['Соберите материал','Запишите вопрос клиента, получите разрешённый пример или проверяемый источник. Не придумывайте спрос.'];
+  if(owns==='yes')return ['Обновите существующую страницу','Сохраните адрес и полезный ответ. Дополните нужный раздел и проверьте входящие ссылки.'];
+  if(sell==='?') return ['Уточните намерение читателя','Запишите, что он должен суметь сделать после чтения.'];
+  return sell==='yes'?['Подготовьте предложение услуги','Уточните состав, входные данные и приёмку с владельцем услуги. Проверьте отличие от ближайшего предложения.']:['Подготовьте отдельную статью','Ответьте на вопрос, дайте проверяемый пример. Предложите подходящий шаг, если читателю нужна помощь.'];
+ }
+};
+if(typeof module!=='undefined'){
+ module.exports=editorial;
+ if(require.main===module){try{console.log(editorial.decide(process.argv.slice(2)).join('\n'))}catch(e){console.error(e.message);process.exitCode=2}}
+}
+
+'use strict';
+function buildLink(input){
+ if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['url','source','medium','campaign','content'].includes(k)))throw new Error('Допустимы поля url, source, medium, campaign и content.');
+ const raw=input.url;
+ if(typeof raw!=='string'||!/^https:\/\/[^/?#@\\]+(\/|#|$)/i.test(raw)||/[\s?\\]/.test(raw))throw new Error('Дайте чистый https-адрес без параметров, пробелов и данных для входа. Существующие метки не перезаписываем.');
+ let u;try{u=new URL(raw)}catch{throw new Error('Проверьте адрес страницы.')}
+ if(u.username||u.password||u.search||!u.hostname.includes('.')||u.port)throw new Error('Нужен обычный https-адрес сайта без параметров и порта.');
+ let decoded;
+ try{decoded=decodeURIComponent(u.pathname+u.hash)}catch{throw new Error('Проверьте кодировку пути.')}
+ if(/[@?%\\]|[0-9](?:[-. ()+]*[0-9]){6}/.test(decoded)||/^(?:\d+\.?)+$/.test(u.hostname))throw new Error('Проверьте путь и якорь. Уберите номера, почту, служебные параметры и данные пользователя.');
+ for(const k of ['source','medium','campaign','content']){
+  const v=input[k];
+  if(k==='content'&&(v===undefined||v===''))continue;
+  if(typeof v!=='string'||!/^[a-z][a-z0-9_-]{0,63}$/.test(v)||/\d{7}/.test(v))throw new Error('Поле '+k+' — начните с латинской буквы. Используйте строчные латинские буквы, цифры, дефисы и подчёркивания, до 64 знаков, без длинных номеров.');
+  u.searchParams.set('utm_'+k,v);
+ }
+ return u.href;
+}
+if(typeof module!=='undefined'){
+ module.exports=buildLink;
+ if(require.main===module){
+  try{console.log(buildLink(JSON.parse(process.argv[2])))}catch(e){console.error(e instanceof SyntaxError?'Нужен один JSON-объект.':e.message);process.exitCode=2}
+ }
+}
+
+const $=s=>document.querySelector(s),el=(type,parent,txt,cls='')=>{const n=document.createElement(type);n.textContent=txt;n.className=cls;parent.append(n);return n};
+const other=[
+{id:'utm',title:'Метки кампании',question:'Как отличить переход из рассылки от перехода с другой площадки?',rule:'Укажите чистый адрес страницы и обозначения из своего словаря кампаний. Параметры добавятся перед якорем. Используйте эту ссылку только для внешних переходов.',limit:'Ссылки с готовыми параметрами не принимаются. Не вводите личные данные, токены и закрытые адреса. До запуска проверьте передачу источника в CRM.',fields:[['url','Адрес страницы','https://example.org/plan#start'],['source','Источник · source','digest'],['medium','Тип канала · medium','email'],['campaign','Кампания · campaign','winter'],['content','Место ссылки · content, по желанию','top']].map(([id,name,demo])=>({id,name,demo}))},
+{id:'refresh',title:'Нужна ли новая статья?',question:'Что лучше поможет читателю — новый материал, доработка страницы или ссылка на готовый ответ?',rule:'Сначала проверьте, что уже опубликовано. Затем сравните задачу читателя и имеющиеся доказательства.',limit:'Если каталог не проверен, оставьте первый ответ открытым. Подтверждать спрос нужно отдельно.',questions:editorial.questions},
+{id:'offer',title:'Семь вопросов к услуге',question:'Что покупатель пока не может узнать со страницы?',rule:'Каждое «Да» подтвердите фрагментом страницы. Если вы видели только часть текста, не спешите ставить «Нет».',limit:'Нужно проверить смысл и точность ответа. Число закрытых вопросов само по себе не предсказывает конверсию.',questions:serviceAudit.questions}];
+const all=[...['План','Каналы','Продажи','Поиск','Эксперименты'].flatMap(g=>Object.values(models.list).filter(t=>t.group===g)),...other.map(t=>({...t,group:'Практика'}))];
+let current,report,latest;const state={},nav=$('nav'),pick=$('#pick'),pad=x=>String(x).padStart(2,'0');
+all.forEach((m,i)=>{if(!i||m.group!==all[i-1].group)el('h3',nav,m.group);const b=el('button',nav,'');el('small',b,pad(i+1));el('span',b,m.title);b.id='btn-'+m.id;b.onclick=()=>choose(m.id);el('option',pick,pad(i+1)+'  '+m.title).value=m.id;});
+pick.onchange=()=>choose(pick.value);
+function choose(id){if(location.hash==='#'+id)return;location.hash=id}
+const fmt=v=>v===null?'нет базы':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:Math.abs(v)<0.01?8:2}).format(v);
+const value=m=>fmt(m.value)+(m.value===null?'':' '+m.unit);
+function draw(){
+ const m=current=all.find(x=>x.id===location.hash.slice(1))||models.list.mix;
+ const s=state[m.id]??={vals:m.fields?Object.fromEntries(m.fields.map(f=>[f.id,String(f.demo)])):m.questions.map(()=>'?'),changed:false,base:null};
+ pick.value=m.id;nav.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));$('#btn-'+m.id).setAttribute('aria-current','true');
+ $('#tag').textContent=m.group+'   /   '+pad(all.indexOf(m)+1)+' из '+all.length;
+ document.title=m.title+' · Маркетинг';$('h1').textContent=m.title;
+ for(const k of ['question','rule','limit'])$('#'+k).textContent=m[k];
+ const num=!!m.compute;
+ $('#base').hidden=!num;$('#reset').textContent=m.questions?'Сбросить ответы':'Вернуть пример';$('#ruleTitle').textContent=num?'Как считаем':'Как пользоваться';$('#save').textContent=num?'Скачать расчёт ↓':'Скачать результат ↓';$('#heading').textContent=m.questions?'Самопроверка':'Данные';
+ const panel=$('#fields');panel.replaceChildren();
+ if(m.fields)for(const f of m.fields){
+  const l=el('label',panel,'',num?'row':'wide');el('span',l,f.name);const a=num?el('span',l,'','amount'):l;
+  const i=el('input',a,'');i.name=f.id;i.value=s.vals[f.id];i.autocomplete='off';i.spellcheck=false;
+  if(num){el('span',a,f.unit);i.inputMode=f.kind==='n'?'numeric':'decimal'}
+  i.oninput=()=>{s.vals[f.id]=i.value;s.changed=true;update()};
+ }else m.questions.forEach((q,j)=>{
+  const f=el('fieldset',panel,'');el('legend',f,(j+1)+'. '+q);
+  for(const [id,name] of [['yes','Да'],['no','Нет'],['?','Не знаю']]){
+   const l=el('label',f,''),i=el('input',l,'');i.type='radio';i.name='q'+j;i.value=id;i.checked=s.vals[j]===id;el('span',l,name);i.onchange=()=>{s.vals[j]=id;update()};
+  }
+ });
+ update();
+}
+function update(){
+ const m=current,s=state[m.id],o=$('#out');o.replaceChildren();report=null;latest=null;
+ $('#mode').textContent=m.fields?(s.changed?'Изменённые данные':'Учебный пример'):'';
+ $('#base').disabled=$('#save').disabled=false;$('#drop').hidden=!s.base;$('#base').textContent=s.base?'Заменить вариант':'Запомнить вариант';
+ $('#hint').textContent=m.compute?(s.base?'Теперь измените числа. Под результатами появится разница с сохранённым вариантом.':'Для сравнения запомните исходные данные, затем измените одно поле.'):'';
+ const lines=[m.title,m.question,$('#mode').textContent,''];
+ try{
+ if(m.fields)m.fields.forEach(f=>lines.push(f.name+' = '+s.vals[f.id]+' '+(f.unit||'')));
+ else m.questions.forEach((q,i)=>lines.push(q+' '+({yes:'Да',no:'Нет','?':'Не знаю'})[s.vals[i]]));
+ if(m.compute){
+  latest=models.calculate(m.id,s.vals).metrics;lines.push('');
+  latest.forEach((v,j)=>{
+   if(m.id==='mix'&&[1,2].includes(j)&&!s.base&&latest[1].value!==null&&latest[2].value!==null){lines.push(v.label+' = '+value(v));return}
+   const r=j?el('div',o,'','row'):o;el('span',r,v.label);const place=el(j?'strong':'div',r,value(v),j?'':'big');lines.push(v.label+' = '+value(v));
+   if(s.base){
+    const prev=s.base.metrics[j];const diff=v.value===null||prev.value===null?null:Number((v.value-prev.value).toFixed(8));
+    const change='Было '+value(prev)+(diff===null?'':', Δ '+(diff>0?'+':'')+fmt(diff)+' '+(v.unit==='%'?'п. п.':v.unit));
+    el('span',j?place:o,change,'delta');lines.push(change);
+   }
+   if(j===0&&!s.base&&m.id==='mix'&&latest[1].value!==null&&latest[2].value!==null){
+    const chart=el('div',o,'','bars');for(const item of latest.slice(1,3)){el('p',chart,item.label+'   '+value(item));el('div',el('div',chart,'','track'),'').style.width=100*item.value/Math.max(latest[1].value,latest[2].value,1)+'%'}
+   }
+  });
+  if(s.base){lines.push('','Сохранённый вариант',s.base.mode);m.fields.forEach(f=>lines.push(f.name+' = '+s.base.data[f.id]+' '+f.unit))}
+ }else if(m.id==='utm'){
+  const link=buildLink(s.vals);el('p',o,'Готовая ссылка','sub');el('p',o,link);lines.push('',link);
+ }else if(m.id==='refresh'){
+  const [h,p]=editorial.decide(s.vals);el('div',o,h,'big answer');el('p',o,p);lines.push('',h,p);
+ }else{
+  const r=serviceAudit.audit(s.vals);el('div',o,r.answered+' из 7','big');el('p',o,'Столько ответов вы нашли на странице.');
+  if(r.answered===7)el('p',o,'Проверьте каждый ответ по фактическим условиям и пройдите путь до формы.');
+  for(const [title,arr] of [['Чего не хватает',r.missing],['Что ещё проверить',r.verify]])if(arr.length){el('p',o,title,'sub');arr.forEach(x=>el('p',o,x))}
+  lines.push('',o.innerText);
+ }
+ report=lines.concat(['',m.rule,m.limit]).join('\n');
+ }catch(e){el('p',o,e.message,'error');$('#base').disabled=$('#save').disabled=true}
+}
+$('#base').onclick=()=>{state[current.id].base={data:{...state[current.id].vals},mode:$('#mode').textContent,metrics:latest};update()};
+$('#drop').onclick=()=>{state[current.id].base=null;update()};
+$('#reset').onclick=()=>{const s=state[current.id];s.changed=false;s.vals=current.fields?Object.fromEntries(current.fields.map(f=>[f.id,String(f.demo)])):current.questions.map(()=>'?');draw()};
+$('#go').onclick=()=>{$('#results').focus();$('#results').scrollIntoView({block:'start'})};
+$('#save').onclick=()=>{if(!report)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report],{type:'text/plain;charset=utf-8'}));a.download='marketing-'+current.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+window.onhashchange=draw;draw();
+</script></body></html>
